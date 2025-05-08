@@ -25,7 +25,7 @@ export interface IStorage {
   updateUserStats(userId: number, stats: Partial<UserStat>): Promise<UserStat>;
   
   // Session store
-  sessionStore: session.SessionStore;
+  sessionStore: any; // Use any type to avoid SessionStore type issues
 }
 
 export class MemStorage implements IStorage {
@@ -33,7 +33,7 @@ export class MemStorage implements IStorage {
   private games: Map<number, Game>;
   private gameResults: Map<number, GameResult>;
   private userStats: Map<number, UserStat>;
-  sessionStore: session.SessionStore;
+  sessionStore: any; // Fix SessionStore type
   currentId: { users: number; games: number; gameResults: number; userStats: number };
 
   constructor() {
@@ -89,7 +89,13 @@ export class MemStorage implements IStorage {
   // Game results operations
   async createGameResult(result: InsertGameResult): Promise<GameResult> {
     const id = this.currentId.gameResults++;
-    const gameResult: GameResult = { ...result, id };
+    const gameResult: GameResult = { 
+      ...result, 
+      id,
+      completedAt: new Date(),
+      potentialDisability: result.potentialDisability || null,
+      report: result.report || null
+    };
     this.gameResults.set(id, gameResult);
     
     // Update user stats
@@ -206,4 +212,8 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+// Import our database storage implementation
+import { DatabaseStorage } from './db-storage';
+
+// Use our database storage instead of memory storage
+export const storage = new DatabaseStorage();
