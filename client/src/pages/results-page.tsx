@@ -8,7 +8,7 @@ import { Loader2 } from "lucide-react";
 
 export default function ResultsPage() {
   const { id } = useParams();
-  const [, navigate] = useNavigate();
+  const [, navigate] = useLocation();
   const gameId = parseInt(id);
   const [latestResult, setLatestResult] = useState<GameResult | null>(null);
   
