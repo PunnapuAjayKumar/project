@@ -70,13 +70,23 @@ export function AuthForms() {
   });
 
   function onRegisterSubmit(data: RegisterFormValues) {
-    const { confirmPassword, terms, ...registrationData } = data;
-    registerMutation.mutate(registrationData);
+    try {
+      console.log("Register form submitted with data:", data);
+      const { confirmPassword, terms, ...registrationData } = data;
+      registerMutation.mutate(registrationData);
+    } catch (error) {
+      console.error("Error in register form submission:", error);
+    }
   }
 
   function onLoginSubmit(data: LoginFormValues) {
-    const { rememberMe, ...credentials } = data;
-    loginMutation.mutate(credentials as LoginUser);
+    try {
+      console.log("Login form submitted with data:", data);
+      const { rememberMe, ...credentials } = data;
+      loginMutation.mutate(credentials as LoginUser);
+    } catch (error) {
+      console.error("Error in login form submission:", error);
+    }
   }
 
   return (
